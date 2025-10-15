@@ -1,0 +1,73 @@
+<div class="form-container">
+    <h2>Nouvelle Inspection</h2>
+    
+    <form [formGroup]="addInspectionForm" (submit)="onSubmit()" class="simple-form">
+      <!-- Responsable -->
+      <div class="form-group">
+        <label>Responsable :</label>
+        <input 
+          type="text" 
+          formControlName="responsable"
+          [class.invalid]="f['responsable'].invalid && f['responsable'].touched">
+        <div class="error-msg" *ngIf="f['responsable'].errors?.['required'] && f['responsable'].touched">
+          * Ce champ est requis
+        </div>
+        <div class="error-msg" *ngIf="f['responsable'].errors?.['minlength']">
+          * Minimum 3 caractères
+        </div>
+      </div>
+  
+      <!-- Objet -->
+      <div class="form-group">
+        <label>Objet :</label>
+        <input 
+          type="text" 
+          formControlName="objet"
+          [class.invalid]="f['objet'].invalid && f['objet'].touched">
+        <div class="error-msg" *ngIf="f['objet'].errors?.['required'] && f['objet'].touched">
+          * Ce champ est requis
+        </div>
+      </div>
+  
+      <!-- Date Inspection -->
+      <div class="form-group">
+        <label>Date :</label>
+        <input 
+          type="date" 
+          formControlName="dateInspection"
+          [class.invalid]="f['dateInspection'].invalid && f['dateInspection'].touched">
+        <div class="error-msg" *ngIf="f['dateInspection'].errors?.['required'] && f['dateInspection'].touched">
+          * Date requise
+        </div>
+      </div>
+  
+      <!-- Résultat -->
+      <div class="form-group">
+        <label>Résultat :</label>
+        <textarea 
+          formControlName="resultat"
+          rows="4"
+          [class.invalid]="f['resultat'].invalid && f['resultat'].touched"></textarea>
+        <div class="error-msg" *ngIf="f['resultat'].errors?.['required'] && f['resultat'].touched">
+          * Description requise
+        </div>
+      </div>
+  
+      <!-- Boutons -->
+      <div class="button-group">
+        <button 
+          type="button" 
+          class="btn cancel"
+          (click)="backToList()">
+          Annuler
+        </button>
+        
+        <button 
+          type="submit" 
+          class="btn submit"
+          [disabled]="!addInspectionForm.valid">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>

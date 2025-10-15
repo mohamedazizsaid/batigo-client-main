@@ -1,0 +1,36 @@
+
+<div class="text-end my-3">
+    <!-- Bouton d'ajout -->
+    <a routerLink="/incident" class="btn btn-warning" >Retour</a>
+
+  </div>
+<div class="stats-container">
+    <!-- Indicateurs clés -->
+    <div class="key-metrics">
+      <div class="metric-card">
+        <h3>Total Incidents</h3>
+        <div class="metric-value">{{ stats.total || 0 }}</div>
+      </div>
+      
+      <div class="metric-card">
+        <h3>30 derniers jours</h3>
+        <div class="metric-value">{{ stats.last30Days || 0 }}</div>
+      </div>
+    </div>
+  
+    <!-- Graphique principal -->
+    <div class="chart-container">
+      <canvas id="incidentChart"></canvas>
+    </div>
+  
+    <!-- Répartition par statut -->
+    <div *ngIf="stats.byStatus?.length" class="status-distribution">
+      <h3>Répartition par statut</h3>
+      <div class="status-grid">
+        <div *ngFor="let status of stats.byStatus" class="status-item">
+          <span class="status-label">{{ status.status }}</span>
+          <span class="status-count">{{ status.count }}</span>
+        </div>
+      </div>
+    </div>
+  </div>

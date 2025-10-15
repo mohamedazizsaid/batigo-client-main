@@ -1,0 +1,74 @@
+.bg-high {
+    background-color: red !important;
+  }
+  .bg-medium {
+    background-color: yellow !important;
+  }
+  .bg-low {
+    background-color: green !important;
+  }
+  
+  .bg-open {
+    background-color: blue !important;
+  }
+  .bg-in-progress {
+    background-color: gray !important;
+  }
+  .bg-closed {
+    background-color: black !important;
+  }
+  .badge{
+    color: black;
+  }.chatbot-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+  }
+  
+  .chatbot-btn .btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .chatbot-btn .btn:hover {
+    background-color: #007bff;
+  }
+  
+  .chatbot-box {
+    position: fixed;
+    bottom: 100px; /* Juste au-dessus du bouton flottant */
+    right: 20px;
+    width: 400px;
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    z-index: 999;
+  }
+  
+  .chatbot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .chatbot-content {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  
+  .close-btn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  

@@ -1,0 +1,80 @@
+<h2 class="text-center my-4">Liste des Incidents</h2>
+
+<div class="container">
+  <div class="text-end my-3">
+    <!-- Bouton d'ajout -->
+    <a routerLink="/incident/stat/incident" class="btn btn-warning" >Statistique</a>
+    <a routerLink="/incident/create" class="btn btn-primary"style="margin-left:7px">Ajouter un Incident</a>
+
+  </div>
+  <table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Gravité</th>
+        <th>État</th>
+        <th>Responsable</th>
+        <th>Inspections</th> <!-- Nouvelle colonne -->
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let incident of incidents">
+        <td>{{ incident.id }}</td>
+        <td>{{ incident.description }}</td>
+        <td>{{ incident.date | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <span class="badge" >
+            {{ incident.gravite }}
+          </span>
+        </td>
+        <td>
+          <span class="badge" >
+            {{ incident.etat }}
+          </span>
+        </td>
+        <td>{{ incident.responsable }}</td>
+
+        <!-- Nouvelle cellule avec un lien vers la liste des inspections de cet incident -->
+        <td>
+          <a [routerLink]="['/inspections/listinsp', incident.id]" class="btn btn-info btn-sm">
+            Voir Inspections
+          </a>
+        </td>
+
+        <td>
+          <a [routerLink]="['/incident/manage', incident.id]" class="btn btn-warning btn-sm" style="margin-right:10px;">
+            <i class="bi bi-pencil"></i> Modifier
+          </a>
+          <button class="btn btn-danger btn-sm" (click)="deleteIncident(incident.id)">
+            <i class="bi bi-trash"></i> Supprimer
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="chatbot-btn">
+  <button class="btn btn-primary" (click)="toggleChatbot()">
+    <i class="bi bi-chat"></i>
+  </button>
+</div>
+
+<!-- Div du chatbot -->
+<div class="chatbot-box" *ngIf="chatbotVisible">
+  <div class="chatbot-header">
+    <h5>Chatbot</h5>
+    <button (click)="toggleChatbot()" class="close-btn">&times;</button>
+  </div>
+  <div class="chatbot-content">
+    <!-- Contenu du chatbot -->
+    <iframe
+    src="https://www.chatbase.co/chatbot-iframe/0eOLC7ad99e-O995fZUzH"
+    width="100%"
+    style=" min-height: 400px"
+    frameborder="0"
+></iframe>    <!-- Vous pouvez ajouter plus d'éléments pour un chatbot réel -->
+  </div>
+</div>
